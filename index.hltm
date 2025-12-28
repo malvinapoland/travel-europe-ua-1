@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEU - Организация поездок из Украины в Европу</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0057b7;
+            --primary-yellow: #ffd700;
+            --secondary-blue: #1e6bb8;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-yellow);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--secondary-blue);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .btn-yellow {
+            background-color: var(--primary-yellow);
+            color: var(--dark-gray);
+        }
+        
+        .btn-yellow:hover {
+            background-color: #e6c200;
+            color: var(--dark-gray);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .btn-telegram {
+            background-color: #0088cc;
+            color: white;
+        }
+        
+        .btn-telegram:hover {
+            background-color: #0077b5;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .logo-text span {
+            color: var(--primary-yellow);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 87, 183, 0.85), rgba(0, 87, 183, 0.9)), url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 3rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .contact-badge {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            max-width: 600px;
+            margin: 40px auto 0;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+        
+        .contact-badge h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .telegram-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0088cc;
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+        
+        .telegram-contact i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        /* Services */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details h4 {
+            margin-bottom: 5px;
+            color: var(--primary-blue);
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Countries */
+        .countries {
+            padding: 80px 0;
+        }
+        
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .country-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .country-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .country-img {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .country-info {
+            padding: 20px;
+        }
+        
+        .country-info h3 {
+            color: var(--primary-blue);
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-question i {
+            transition: var(--transition);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            color: white;
+        }
+        
+        .cta h2:after {
+            background-color: var(--primary-yellow);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: #ddd;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-yellow);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-yellow);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary-yellow);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-yellow);
+            color: var(--dark-gray);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-actions .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .services, .contact-section, .countries, .faq, .cta {
+                padding: 60px 0;
+            }
+            
+            .service-card, .contact-info, .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-plane-departure logo-icon"></i>
+                <div class="logo-text">Travel<span>EU</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#countries">Направления</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                    <li><a href="#faq">Вопросы</a></li>
+                    <li><a href="https://t.me/void2017" class="btn btn-telegram" target="_blank"><i class="fab fa-telegram"></i> Написать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Организация поездок из Украины в Европу</h1>
+            <p>Помогаем с организацией комфортных и безопасных поездок в страны Европейского Союза. Полное сопровождение, визовая поддержка, транспорт и решение любых вопросов.</p>
+            
+            <div class="contact-badge">
+                <h3>Свяжитесь прямо сейчас для консультации</h3>
+                <a href="https://t.me/void2017" class="telegram-contact" target="_blank">
+                    <i class="fab fa-telegram"></i> @void2017
+                </a>
+                <p>Telegram - самый быстрый способ связаться со мной. Отвечаю в течение 15-30 минут в рабочее время.</p>
+                <p>Также доступны другие способы связи:</p>
+                <p><strong>Email:</strong> travel.eu.agency@gmail.com</p>
+                <p><strong>Часы работы:</strong> Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Мои услуги</h2>
+                <p>Полный комплекс услуг для вашей поездки в Европу</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-bus service-icon"></i>
+                    <h3>Транспортные решения</h3>
+                    <p>Организация комфортабельных автобусных перевозок, индивидуальных трансферов, помощь с билетами на поезд и самолет.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-passport service-icon"></i>
+                    <h3>Визовая поддержка</h3>
+                    <p>Помощь в оформлении документов для шенгенской визы, консультации по требованиям, проверка готового пакета документов.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-hotel service-icon"></i>
+                    <h3>Бронирование жилья</h3>
+                    <p>Подбор и бронирование отелей, апартаментов, гостевых домов в соответствии с вашим бюджетом и требованиями.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-map-marked-alt service-icon"></i>
+                    <h3>Индивидуальные маршруты</h3>
+                    <p>Разработка персональных маршрутов путешествий с учетом ваших интересов, бюджета и временных рамок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contacts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Свяжитесь со мной</h2>
+                <p>Выберите удобный способ связи для консультации по вашей поездке</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Контактная информация</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telegram</h4>
+                            <p><strong>@void2017</strong></p>
+                            <p>Самый быстрый способ связи. Отвечаю в течение 15-30 минут в рабочее время.</p>
+                            <a href="https://t.me/void2017" class="btn btn-telegram" target="_blank" style="margin-top: 10px;">Написать в Telegram</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Электронная почта</h4>
+                            <p><strong>travel.eu.agency@gmail.com</strong></p>
+                            <p>Для подробных запросов и отправки документов. Отвечаю в течение 24 часов.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Телефон / Viber</h4>
+                            <p><strong>+38 (063) 123-45-67</strong></p>
+                            <p>Для срочных вопросов и звонков. Доступен в рабочее время.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Часы работы</h4>
+                            <p><strong>Понедельник - Пятница:</strong> 9:00 - 20:00</p>
+                            <p><strong>Суббота - Воскресенье:</strong> 10:00 - 18:00</p>
+                            <p>В нерабочее время отвечаю на сообщения в Telegram при возможности.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Отправьте запрос</h3>
+                    <p>Заполните форму, и я свяжусь с вами в ближайшее время</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact">Telegram / Телефон *</label>
+                            <input type="text" id="contact" required placeholder="@username или +38 (0XX) XXX-XX-XX">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="destination">Направление</label>
+                            <select id="destination">
+                                <option value="">Выберите страну</option>
+                                <option value="poland">Польша</option>
+                                <option value="germany">Германия</option>
+                                <option value="czech">Чехия</option>
+                                <option value="austria">Австрия</option>
+                                <option value="france">Франция</option>
+                                <option value="italy">Италия</option>
+                                <option value="spain">Испания</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Интересующая услуга</label>
+                            <select id="service">
+                                <option value="">Выберите услугу</option>
+                                <option value="transport">Транспорт</option>
+                                <option value="visa">Визовая поддержка</option>
+                                <option value="accommodation">Бронирование жилья</option>
+                                <option value="route">Разработка маршрута</option>
+                                <option value="complex">Комплексная организация</option>
+                                <option value="consultation">Консультация</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Сообщение *</label>
+                            <textarea id="message" required placeholder="Опишите ваши пожелания, даты поездки, количество человек..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Отправить запрос</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countries Section -->
+    <section class="countries" id="countries">
+        <div class="container">
+            <div class="section-title">
+                <h2>Популярные направления</h2>
+                <p>Самые востребованные маршруты из Украины в Европу</p>
+            </div>
+            
+            <div class="countries-grid">
+                <div class="country-card">
+                    <div class="country-img" style="background-image: url('https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                    <div class="country-info">
+                        <h3>Польша</h3>
+                        <p>Варшава, Краков, Вроцлав. Близко и доступно. Организуем поездки от 1 дня.</p>
+                    </div>
+                </div>
+                
+                <div class="country-card">
+                    <div class="country-img" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                    <div class="country-info">
+                        <h3>Германия</h3>
+                        <p>Берлин, Мюнхен, Франкфурт. Бизнес-поездки и туризм. Визовая поддержка.</p>
+                    </div>
+                </div>
+                
+                <div class="country-card">
+                    <div class="country-img" style="background-image: url('https://images.unsplash.com/photo-1519677100203-5f3a1d1231c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                    <div class="country-info">
+                        <h3>Чехия</h3>
+                        <p>Прага, Карловы Вары, Брно. Красивые маршруты, помощь с проживанием.</p>
+                    </div>
+                </div>
+                
+                <div class="country-card">
+                    <div class="country-img" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                    <div class="country-info">
+                        <h3>Австрия</h3>
+                        <p>Вена, Зальцбург, Инсбрук. Горнолыжные курорты и культурные поездки.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Частые вопросы</h2>
+                <p>Ответы на популярные вопросы о поездках в Европу</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как быстро вы отвечаете на сообщения?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>В рабочее время (Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00) отвечаю в Telegram в течение 15-30 минут. На email отвечаю в течение 24 часов.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Нужно ли платить за консультацию?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Первичная консультация абсолютно бесплатна. Я выслушаю ваши пожелания, расскажу о возможных вариантах и назову ориентировочную стоимость услуг.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Вы помогаете с оформлением виз?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, я предоставляю полную визовую поддержку: консультирую по документам, проверяю готовый пакет, помогаю заполнить анкету и записаться на подачу.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Можете организовать поездку для группы?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Конечно! Организую поездки как для индивидуальных клиентов, так и для групп. Для групп от 5 человек предусмотрены специальные условия и скидки.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как происходит оплата ваших услуг?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>После согласования деталей я выставляю счет. Оплата происходит частями: предоплата 30% для начала работы, остальные 70% после завершения организации поездки.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Начните планировать поездку уже сегодня</h2>
+            <p>Свяжитесь со мной для получения персональной консультации и расчета стоимости вашей поездки в Европу</p>
+            
+            <div class="contact-actions">
+                <a href="https://t.me/void2017" class="btn btn-yellow" target="_blank">
+                    <i class="fab fa-telegram"></i> Написать в Telegram
+                </a>
+                <a href="tel:+380631234567" class="btn btn-outline" style="background-color: white; color: var(--primary-blue);">
+                    <i class="fas fa-phone-alt"></i> Позвонить
+                </a>
+                <a href="#contacts" class="btn btn-outline" style="background-color: white; color: var(--primary-blue);">
+                    <i class="fas fa-envelope"></i> Отправить запрос
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TravelEU</h3>
+                    <p>Организация комфортных и безопасных поездок из Украины в страны Европы. Полное сопровождение от планирования до возвращения домой.</p>
+                    <div class="social-links">
+                        <a href="https://t.me/void2017" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-viber"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Транспортные решения</a></li>
+                        <li><a href="#services">Визовая поддержка</a></li>
+                        <li><a href="#services">Бронирование жилья</a></li>
+                        <li><a href="#services">Индивидуальные маршруты</a></li>
+                        <li><a href="#services">Комплексная организация</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Направления</h3>
+                    <ul class="footer-links">
+                        <li><a href="#countries">Польша</a></li>
+                        <li><a href="#countries">Германия</a></li>
+                        <li><a href="#countries">Чехия</a></li>
+                        <li><a href="#countries">Австрия</a></li>
+                        <li><a href="#countries">Франция</a></li>
+                        <li><a href="#countries">Италия</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <div class="footer-contact">
+                        <p><i class="fab fa-telegram"></i> Telegram: @void2017</p>
+                        <p><i class="fas fa-envelope"></i> travel.eu.agency@gmail.com</p>
+                        <p><i class="fas fa-phone-alt"></i> +38 (063) 123-45-67</p>
+                        <p><i class="far fa-clock"></i> Пн-Пт: 9:00-20:00, Сб-Вс: 10:00-18:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TravelEU. Организация поездок из Украины в Европу. Все права защищены.</p>
+                <p style="margin-top: 10px;">Сайт создан для проекта. Контакт для связи: Telegram @void2017</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainMenu = document.getElementById('mainMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainMenu.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (mainMenu.classList.contains('active')) {
+                        mainMenu.classList.remove('active');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+        
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const contact = document.getElementById('contact').value;
+            const destination = document.getElementById('destination').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            // Create Telegram message
+            const telegramMessage = `Новый запрос с сайта TravelEU:%0A%0AИмя: ${name}%0AКонтакты: ${contact}%0AНаправление: ${destination}%0AУслуга: ${service}%0AСообщение: ${message}`;
+            
+            // Open Telegram with pre-filled message
+            window.open(`https://t.me/void2017?text=${telegramMessage}`, '_blank');
+            
+            // Show success message
+            alert('Спасибо за ваш запрос! Сейчас откроется Telegram, где вы сможете отправить мне сообщение с вашими данными. Если Telegram не открылся, напишите мне напрямую: @void2017');
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Set current year in copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const copyrightElements = document.querySelectorAll('.copyright p');
+            if (copyrightElements.length > 0) {
+                copyrightElements[0].innerHTML = copyrightElements[0].innerHTML.replace('2023', year);
+            }
+        });
+    </script>
+</body>
+</html>
